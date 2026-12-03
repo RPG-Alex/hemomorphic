@@ -9,6 +9,8 @@ tags = ["rust", "traits", "generics", "type-system", "software-design"]
 # Why are you making me use traits? 
 
 I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am using them.
+<!-- more -->
+
 ## Why are you explaining traits?
 
 What exactly is a trait? Lets look at the chapter from the [Rust book](https://doc.rust-lang.org/book/ch10-02-traits.html):
