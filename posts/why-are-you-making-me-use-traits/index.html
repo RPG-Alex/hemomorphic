@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en-US" xml:lang="en-US">
+  
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="shortcut icon" type="image/png" sizes="32x32" href="https://hemomorphic.alexblood.net/favicon-32x32.png">
+<link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://hemomorphic.alexblood.net/atom.xml">
+<link rel="stylesheet" href="https://hemomorphic.alexblood.net/main.css">
+<meta name="theme-color" content="#151515">
+<meta name="msapplication-navbutton-color" content="#151515">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=example-tracking-id"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'example-tracking-id');
+</script>
+
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+<title>Why are you making me use traits? | Hemo-Morphic</title>
+<meta name="generator" content="Zola">
+<meta name="description" content="Why are you making me use traits?I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am…">
+<meta name="author" content="Alex Blood">
+<link rel="canonical" href="https://hemomorphic.alexblood.net/posts/why-are-you-making-me-use-traits/">
+  <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hemomorphic.alexblood.net/images/logo.png">
+  <meta name="twitter:title" content="Why are you making me use traits?">
+  <meta name="twitter:description" content="Why are you making me use traits?I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am…">
+  
+  <meta property="og:title" content="Why are you making me use traits?">
+  <meta property="og:description" content="Why are you making me use traits?I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hemomorphic.alexblood.net/posts/why-are-you-making-me-use-traits/">
+    <meta property="og:image" content="https://hemomorphic.alexblood.net/images/logo.png">
+
+  <meta property="og:site_name" content="Why are you making me use traits?">
+  <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-03T00:00:00+00:00">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://hemomorphic.alexblood.net/posts/why-are-you-making-me-use-traits"
+      },
+      "headline": "Why are you making me use traits?",
+      "description": "Why are you making me use traits?I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am…",
+      "wordcount": "1354",
+      "datePublished": "2026-12-03T00:00:00+00:00",
+      "dateModified": "2026-12-03T00:00:00+00:00",
+      "author": {
+        "@type": "Person",
+        "name": "Alex Blood"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Why are you making me use traits?",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://hemomorphic.alexblood.net/images/logo.png"
+        }
+      }
+    }
+    </script>
+
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <a id="a-title" href="https://hemomorphic.alexblood.net">
+        <h1>Hemo-Morphic</h1>
+      </a>
+      <h2>Static dispatch in my bloodstream</h2>
+      <nav id="navbar">
+  <a href="https://hemomorphic.alexblood.net/about" class="btn">About</a>
+  <a href="https://hemomorphic.alexblood.net/tags" class="btn">Tags</a>
+  <a href="https://github.com/rpg-alex" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+  <a href="https://buymeacoffee.com/rpg.alex" class="btn">☕ Support me</a>
+</nav>
+</div>
+  </header>
+
+  <div class="container">
+    <main>
+<article class="page">
+  <div class="header-container">
+    <h2>Why are you making me use traits?</h2>
+    <div class="improve hide-on-mobiles">
+      
+<a href="https://github.com/rpg-alex/hemomorphic/edit/main/content/posts/why-are-you-making-me-use-traits.md" title="Help improve page https://hemomorphic.alexblood.net/posts/why-are-you-making-me-use-traits/">Improve this page</a>
+
+    </div>
+  </div>
+  <div class="page-info">
+    <span>Tags = [
+      <a href="https://hemomorphic.alexblood.net/tags/rust/" class="page-tag">rust</a>,
+      <a href="https://hemomorphic.alexblood.net/tags/traits/" class="page-tag">traits</a>,
+      <a href="https://hemomorphic.alexblood.net/tags/generics/" class="page-tag">generics</a>,
+      <a href="https://hemomorphic.alexblood.net/tags/type-system/" class="page-tag">type-system</a>,
+      <a href="https://hemomorphic.alexblood.net/tags/software-design/" class="page-tag">software-design</a> ]
+    </span>
+    <time class="page-time smaller" datetime="2026-12-03T00:00:00+00:00">
+      Posted on December  3, 2026 at 00:00 UTC
+    </time>
+  </div>
+  <div class="entry">
+    <h1 id="why-are-you-making-me-use-traits">Why are you making me use traits?</h1>
+<p>I have thoughts on the use of traits. Mostly I put off using them for as long as I could when I was learning to use Rust. And sometimes I still wonder exactly why I am using them.</p>
+<span id="continue-reading"></span><h2 id="why-are-you-explaining-traits">Why are you explaining traits?</h2>
+<p>What exactly is a trait? Lets look at the chapter from the <a href="https://doc.rust-lang.org/book/ch10-02-traits.html">Rust book</a>:</p>
+<blockquote>
+<p>A <em>trait</em> defines the functionality a particular type has and can share with other types. We can use traits to define shared behavior in an abstract way. We can use <em>trait bounds</em> to specify that a generic type can be any type that has certain behavior.</p>
+</blockquote>
+<p>What? Whats a type? Like a data type? why would I want to do this? Why do people use this thing?  Maybe the <a href="https://doc.rust-lang.org/rust-by-example/trait.html">Rust by Example</a> explanation will help clear things up:</p>
+<blockquote>
+<p>A <code>trait</code> is a collection of methods defined for an unknown type: <code>Self</code>. They can access other methods declared in the same trait.</p>
+</blockquote>
+<p>Well, its a collection of methods, is that like a <a href="https://en.wikipedia.org/wiki/Series_of_tubes">series of tubes</a>? Maybe we can riff on the example they give and define a trait. then we can apply that trait. Then we'll have a trait that we used. But <em>Why are you making me use traits?</em></p>
+<h2 id="what-actually-is-the-point-of-using-a-trait">What actually is the point of using a trait?</h2>
+<p>Well it looks like <a href="https://web.mit.edu/rust-lang_v1.25/arch/amd64_ubuntu1404/share/doc/rust/html/book/first-edition/traits.html">MIT</a> has some more stuff we can read and feel smart about:</p>
+<blockquote>
+<p>A trait is a language feature that tells the Rust compiler about functionality a type must provide.</p>
+</blockquote>
+<p>Ok so now I feel like this is a bit less abstract and a bit more usage oriented. We would make a trait because we have more than 1  <code>type</code> we are working with and they all need to be able to offer the same functionality.</p>
+<p>Maybe we can look at how traits are used in the Rust std?</p>
+<h3 id="numbers-should-all-do-number-stuff">Numbers should all do number stuff</h3>
+<p>Lets look at a simple example, numbers. Rust has lots of number <code>types</code>, right? <code>i32</code>, <code>u32</code>, <code>f32</code>, and more! And I'm pretty sure I can do a lot of the same stuff with numbers of different types. So lets look at <a href="https://doc.rust-lang.org/std/primitive.i32.html#impl-Add-for-i32"><code>i32</code></a>:</p>
+<blockquote>
+<p><code>impl Add for i32</code></p>
+</blockquote>
+<p>I knew it! if you want to do addition you do it with the <code>Add</code> trait. What does that <a href="https://doc.rust-lang.org/std/ops/trait.Add.html">trait</a> actually look like?</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">pub trait </span><span>Add&lt;Rhs = Self&gt; </span><span style="color:#5fb3b3;">{
+</span><span>    </span><span style="color:#c594c5;">type </span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span>
+</span><span>    </span><span style="color:#5f6364;">// Required method
+</span><span>    </span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">add</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> Rhs</span><span style="color:#5fb3b3;">) -&gt; </span><span style="color:#c594c5;">Self</span><span style="color:#5fb3b3;">::</span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span style="color:#5fb3b3;">}
+</span></code></pre>
+<p>Wow that's a boring <code>trait</code>, I think? It has 1 <code>type</code>, and one <code>method</code>. Why is this a trait? Why wouldn't you have a <code>trait</code> just called like <code>Arithmetic</code>?</p>
+<p>Like so:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">pub trait </span><span>Arithmetic&lt;Rhs = Self&gt; </span><span style="color:#5fb3b3;">{
+</span><span>    </span><span style="color:#c594c5;">type </span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span>
+</span><span>    </span><span style="color:#5f6364;">// Required method
+</span><span>    </span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">add</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> Rhs</span><span style="color:#5fb3b3;">) -&gt; </span><span style="color:#c594c5;">Self</span><span style="color:#5fb3b3;">::</span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span>    </span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">subtract</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> Rhs</span><span style="color:#5fb3b3;">) -&gt; </span><span style="color:#c594c5;">Self</span><span style="color:#5fb3b3;">::</span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span>    </span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">divide</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> Rhs</span><span style="color:#5fb3b3;">) -&gt; </span><span style="color:#c594c5;">Self</span><span style="color:#5fb3b3;">::</span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span>    </span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">multiply</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> Rhs</span><span style="color:#5fb3b3;">) -&gt; </span><span style="color:#c594c5;">Self</span><span style="color:#5fb3b3;">::</span><span>Output</span><span style="color:#5fb3b3;">;
+</span><span style="color:#5fb3b3;">}
+</span></code></pre>
+<p>Nice and clean! Also, what is <code>Rhs</code>? It <em>looks</em> like <code>Rhs</code> defaults to <code>Self</code> which is whichever <code>type</code> that is implementing <code>Add</code> <code>trait</code> from the <code>std</code> . So what does that even mean?</p>
+<p>The clue is how its used as a parameter in the <code>trait</code> methods: <code>...(self, rhs: Rhs)</code>. So it seems like whichever method we are implementing, it will take the <code>type</code>'s <code>self</code> as the first argument, and then the <code>Rhs</code>, which is also an implementation of the same <code>type</code> as the second argument? Why? Lets illustrate with <code>i32</code> + <code>i32</code>, since we know that it implements the <code>Add</code> trait:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">use </span><span>std</span><span style="color:#5fb3b3;">::</span><span>ops</span><span style="color:#5fb3b3;">::</span><span>Add</span><span style="color:#5fb3b3;">;
+</span><span>
+</span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">main</span><span style="color:#5fb3b3;">() {
+</span><span>    </span><span style="color:#c594c5;">let</span><span> num</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i32 </span><span style="color:#5fb3b3;">= </span><span style="color:#f99157;">2</span><span style="color:#5fb3b3;">;
+</span><span>    </span><span style="color:#c594c5;">let</span><span> other_num</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i32 </span><span style="color:#5fb3b3;">= </span><span style="color:#f99157;">2</span><span style="color:#5fb3b3;">;
+</span><span>
+</span><span>    </span><span style="color:#c594c5;">let</span><span> sum </span><span style="color:#5fb3b3;">=</span><span> num</span><span style="color:#5fb3b3;">.</span><span style="color:#6699cc;">add</span><span style="color:#5fb3b3;">(</span><span>other_num</span><span style="color:#5fb3b3;">);
+</span><span>    println!</span><span style="color:#5fb3b3;">(&quot;</span><span style="color:#99c794;">{sum}</span><span style="color:#5fb3b3;">&quot;);
+</span><span style="color:#5fb3b3;">}
+</span></code></pre>
+<p>which gives us:
+<code>4</code> (surprise!)</p>
+<p>Technically <code>Add</code> is usually used directly as <code>num + other_num</code>, but it can be invoked directly by importing it from the standard library.</p>
+<p>But looking at how it is used, I think it might be clear what <code>Rhs</code> stands for? <del>Really hot syntax</del>. Right hand side. thus the <code>self</code> parameter would be the left hand side:
+<code>lhs + rhs = sum</code></p>
+<p>So we wind up with a rule that any <code>type</code> that implements the <code>Add</code> trait can add two values of its own type, unless you explicitly specify another type for <code>Rhs</code>. Why does that matter?</p>
+<h3 id="i-ll-tell-you-why-this-matters">I'll tell you why this matters</h3>
+<p>Given any <code>type</code> implementing the <code>Add</code> trait must now have an <code>add</code> method that has the same method signature, you can put guard rails on any new <code>types</code> you make that you want to be able to add two of that <code>type</code>:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">use </span><span>std</span><span style="color:#5fb3b3;">::</span><span>ops</span><span style="color:#5fb3b3;">::</span><span>Add</span><span style="color:#5fb3b3;">;
+</span><span style="color:#5fb3b3;">#[</span><span>derive</span><span style="color:#5fb3b3;">(</span><span>Debug</span><span style="color:#5fb3b3;">)]
+</span><span style="color:#c594c5;">struct </span><span>AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>	value</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i32</span><span>,
+</span><span>	another_value</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i32</span><span>,
+</span><span style="color:#5fb3b3;">}
+</span><span>
+</span><span style="color:#c594c5;">impl </span><span>Add </span><span style="color:#c594c5;">for </span><span>AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>    </span><span style="color:#c594c5;">type </span><span>Output </span><span style="color:#5fb3b3;">=</span><span> AnotherNumType</span><span style="color:#5fb3b3;">; 
+</span><span>    
+</span><span>	</span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">add</span><span style="color:#5fb3b3;">(</span><span style="color:#f99157;">self</span><span>, </span><span style="color:#f99157;">rhs</span><span style="color:#5fb3b3;">:</span><span> AnotherNumType</span><span style="color:#5fb3b3;">) -&gt;</span><span> AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>		AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>			value</span><span style="color:#5fb3b3;">: </span><span style="color:#ec5f67;">self</span><span style="color:#5fb3b3;">.</span><span>value </span><span style="color:#5fb3b3;">+</span><span> rhs</span><span style="color:#5fb3b3;">.</span><span>value</span><span style="color:#5fb3b3;">,
+</span><span>			another_value</span><span style="color:#5fb3b3;">: </span><span style="color:#ec5f67;">self</span><span style="color:#5fb3b3;">.</span><span>another_value </span><span style="color:#5fb3b3;">+</span><span> rhs</span><span style="color:#5fb3b3;">.</span><span>another_value
+</span><span>		</span><span style="color:#5fb3b3;">}
+</span><span>	</span><span style="color:#5fb3b3;">}	
+</span><span style="color:#5fb3b3;">}
+</span><span>
+</span><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">main</span><span style="color:#5fb3b3;">() {
+</span><span style="color:#c594c5;">let</span><span> first_num_type </span><span style="color:#5fb3b3;">=</span><span> AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>	value</span><span style="color:#5fb3b3;">: </span><span style="color:#f99157;">2</span><span style="color:#5fb3b3;">,
+</span><span>	another_value</span><span style="color:#5fb3b3;">: </span><span style="color:#f99157;">3
+</span><span style="color:#5fb3b3;">};
+</span><span style="color:#c594c5;">let</span><span> another_num_type </span><span style="color:#5fb3b3;">=</span><span> AnotherNumType </span><span style="color:#5fb3b3;">{
+</span><span>	value</span><span style="color:#5fb3b3;">: </span><span style="color:#f99157;">2</span><span style="color:#5fb3b3;">,
+</span><span>	another_value</span><span style="color:#5fb3b3;">: </span><span style="color:#f99157;">3
+</span><span style="color:#5fb3b3;">};
+</span><span style="color:#c594c5;">let</span><span> sum </span><span style="color:#5fb3b3;">=</span><span> first_num_type </span><span style="color:#5fb3b3;">+</span><span> another_num_type</span><span style="color:#5fb3b3;">;
+</span><span>
+</span><span>println!</span><span style="color:#5fb3b3;">(&quot;</span><span style="color:#99c794;">{:?}</span><span style="color:#5fb3b3;">&quot;,</span><span>sum</span><span style="color:#5fb3b3;">);
+</span><span style="color:#5fb3b3;">}
+</span><span>
+</span></code></pre>
+<p>and the output:</p>
+<pre data-lang="bash" style="background-color:#2b2c2f;color:#cccece;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="color:#6699cc;">AnotherNumType </span><span style="color:#5fb3b3;">{</span><span style="color:#6699cc;"> value: 4</span><span style="color:#5fb3b3;">,</span><span style="color:#6699cc;"> another_value: 6 </span><span style="color:#5fb3b3;">}
+</span></code></pre>
+<p>This example illustrates a few things:</p>
+<ol>
+<li>I managed to trick myself into using a trait.</li>
+<li>The <code>Add</code> trait can be applied to an arbitrary <code>type</code></li>
+<li>The actual behavior of the <code>Add</code> implementation is still up to the developer.</li>
+</ol>
+<p>Notice I had to implement <code>Debug</code>  for the struct, that was just for convenience, to verify the output quickly.</p>
+<p>What this means downstream from our <code>trait</code> implementation for <code>AnotherNumType</code> is that the <code>AnotherNumType</code> guarantees it implements the <code>Add</code> <code>trait</code>. Meaning anywhere you write something like this:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">fn </span><span style="color:#6699cc;">some_fn</span><span style="color:#5fb3b3;">&lt;</span><span>T</span><span style="color:#5fb3b3;">&gt;(</span><span style="color:#f99157;">first</span><span style="color:#5fb3b3;">:</span><span> T, </span><span style="color:#f99157;">second</span><span style="color:#5fb3b3;">:</span><span> T, </span><span style="color:#f99157;">third</span><span style="color:#5fb3b3;">:</span><span> T</span><span style="color:#5fb3b3;">) -&gt;</span><span> T
+</span><span style="color:#c594c5;">where
+</span><span>    T</span><span style="color:#5fb3b3;">: </span><span>Add</span><span style="color:#5fb3b3;">&lt;</span><span>Output = T</span><span style="color:#5fb3b3;">&gt;</span><span>,
+</span><span style="color:#5fb3b3;">{
+</span><span>    first </span><span style="color:#5fb3b3;">+</span><span> second </span><span style="color:#5fb3b3;">+</span><span> third
+</span><span style="color:#5fb3b3;">}
+</span></code></pre>
+<p>You can be sure that you'll be safe to use your <code>type</code>, in this case <code>AnotherNumType</code>. But Now we have new stuff. what is <code>T</code>?</p>
+<h2 id="don-t-make-me-talk-about-generics">Don't make me talk about generics</h2>
+<p>We are getting into the weeds here, but a generic <code>type</code> is basically a type that could be anything. the <code>T</code> is an idiomatic default letter for a generic <code>type</code> that can be associated with a function parameter and/or return <code>type</code>. For this example, only the
+<code>where T: Add&lt;Output = T&gt;</code> part is relevant to what we are talking about (thankfully). The <code>Add</code> is here because it constrains which <code>types</code>, from being any possible <code>type</code>, to only types that implement the <code>Add</code> <code>trait</code>! Which means we can be confident that the <code>some_fn</code> will work on our <code>AnotherNumType</code>! Notice too that to complete the <code>Add</code> constraint the <code>Output</code> <code>type</code> also needs to be defined. In this case it will be the same as the input/parameter type: <code>T</code>, which is actually necessary for doing addition. If you try to do:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">let</span><span> num1</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i32 </span><span style="color:#5fb3b3;">= </span><span style="color:#f99157;">1</span><span style="color:#5fb3b3;">;
+</span><span style="color:#c594c5;">let</span><span> num2</span><span style="color:#5fb3b3;">: </span><span style="color:#c594c5;">i64 </span><span style="color:#5fb3b3;">= </span><span style="color:#f99157;">1</span><span style="color:#5fb3b3;">;
+</span><span style="color:#c594c5;">let</span><span> sum </span><span style="color:#5fb3b3;">=</span><span> num1 </span><span style="color:#5fb3b3;">+</span><span> num2</span><span style="color:#5fb3b3;">;
+</span></code></pre>
+<p>You will see:</p>
+<pre data-lang="bash" style="background-color:#2b2c2f;color:#cccece;" class="language-bash "><code class="language-bash" data-lang="bash"><span style="color:#6699cc;">error[E0277]: cannot add </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">i64</span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;"> to </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">i32</span><span style="color:#5fb3b3;">`
+</span><span>   </span><span style="color:#6699cc;">--</span><span style="color:#5fb3b3;">&gt;</span><span style="color:#6699cc;"> src/main.rs:4:16
+</span><span>    </span><span style="color:#5fb3b3;">|
+</span><span>  </span><span style="color:#6699cc;">4 </span><span style="color:#5fb3b3;">| </span><span style="color:#6699cc;">let sum </span><span style="color:#5fb3b3;">=</span><span style="color:#6699cc;"> num1 </span><span style="color:#5fb3b3;">+</span><span style="color:#6699cc;"> num2</span><span style="color:#5fb3b3;">;
+</span><span>    </span><span style="color:#5fb3b3;">|                </span><span style="color:#6699cc;">^ no implementation for </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">i32 + i64</span><span style="color:#5fb3b3;">`
+</span><span>    </span><span style="color:#5fb3b3;">|
+</span><span>    </span><span style="color:#5fb3b3;">= </span><span style="color:#6699cc;">help: the trait </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">Add</span><span style="color:#5fb3b3;">&lt;</span><span style="color:#6699cc;">i64</span><span style="color:#5fb3b3;">&gt;`</span><span style="color:#6699cc;"> is not implemented for </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">i32</span><span style="color:#5fb3b3;">`
+</span><span style="color:#6699cc;">help: the following other types implement trait </span><span style="color:#5fb3b3;">`</span><span style="color:#6699cc;">Add</span><span style="color:#5fb3b3;">&lt;</span><span style="color:#6699cc;">Rhs</span><span style="color:#5fb3b3;">&gt;`
+</span></code></pre>
+<p>Which makes sense, given <code>i32</code> hasn't implemented <code>Add&lt;i64&gt;</code>. Otherwise the <code>Add</code> <code>trait</code> implementations would get even more complicated and probably produce major problems (what happens if you try to add <code>i64::MAX</code> to an <code>i32</code>? How should the compiler handle that?).</p>
+<h3 id="but-what-about-arithmetic">But what about <code>Arithmetic</code>?</h3>
+<p>Why doesn't Rust just have one <code>trait</code> to rule them all when it comes to math?</p>
+<p>The most obvious reason that stands out to me is that you might not <em>want</em> your <code>type</code> to do every type of arithmetic operation. If we look at what else implements the <code>Add</code> trait maybe we can get an idea, <a href="https://doc.rust-lang.org/src/alloc/string.rs.html#2849">when you see</a>:</p>
+<pre data-lang="rust" style="background-color:#2b2c2f;color:#cccece;" class="language-rust "><code class="language-rust" data-lang="rust"><span style="color:#c594c5;">impl </span><span>Add</span><span style="color:#5fb3b3;">&lt;&amp;</span><span style="color:#c594c5;">str</span><span style="color:#5fb3b3;">&gt; </span><span style="color:#c594c5;">for </span><span>String
+</span></code></pre>
+<p>Oh right. We forgot about <a href="https://en.wikipedia.org/wiki/Concatenation">concatenation</a>!</p>
+<p>I suppose that would count as "adding" two strings together (it also gets used with the <code>+</code> operator!).</p>
+<p>Another thing that comes to mind is the <code>trait</code> descriptions and then later implementations themselves, which means 1 method for <code>Add</code> vs the 4 methods that must be implemented in order to implement the <code>Arithmetic</code> trait I suggested.</p>
+<p>Looking into this further, I came across the <a href="https://www.40tude.fr/docs/06_programmation/rust/022_solid/solid_03.html">Interface Segregation Principle (ISP)</a> as well, which makes sense:</p>
+<blockquote>
+<p>No client should be forced to depend on methods it does not use.</p>
+</blockquote>
+<p>Which seems like a good rule to follow when developing your own <code>trait</code>!</p>
+<h2 id="so-then-why-are-you-making-me-use-traits">So then, why are you making me use traits?</h2>
+<p>The central take away is that I was slow to adapt to using a <code>trait</code> for my own workflows, but they hold an inherent value in that they ensure functionality you want more than one <code>type</code> to be able to have are guaranteed to have that functionality. That guarantee is of course only about the existence of an implementation for whichever type, but with idiomatic naming and good documentation, extending a <code>trait</code> to different types is a powerful way to work with the Rust type-system. Combined with Generics (for another day!) you can do some pretty powerful stuff and be confident that your code will not only compile but that your <code>type</code> implementations do what you expect them to do, assuming you make the <code>type</code> methods for the <code>trait</code> actually do what they're supposed to do!</p>
+
+  </div><div class="giscus comments"></div>
+<script src="https://giscus.app/client.js"
+        data-repo="rpg-alex&#x2F;hemomorphic"
+        data-repo-id="R_kgDOQVq14Q"
+        data-category="Blog comments"
+        data-category-id="DIC_kwDOQVq14c4CzJUG"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="transparent_dark"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+
+</article>
+
+    </main>
+  </div>
+  <footer><a href="mailto:mralexblood@outlook.com"><i class="svg-icon icon-mail"></i></a><a href="https://github.com/rpg-alex"><i class="svg-icon icon-github-circled"></i></a><a href="https://buymeacoffee.com/rpg.alex"><img
+    class="svg-icon"
+    src="https://hemomorphic.alexblood.net/images/bmc-brand-icon.svg"
+    alt="☕"
+    
+  ></a>
+<span class="copyright">&copy; 2025 - 2026 Alex Blood</span>
+</footer>
+  <script src="https://hemomorphic.alexblood.net/js/copy-code.js" defer></script>
+</body>
+
+</html>
