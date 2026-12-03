@@ -31,6 +31,7 @@ Well it looks like [MIT](https://web.mit.edu/rust-lang_v1.25/arch/amd64_ubuntu14
 Ok so now I feel like this is a bit less abstract and a bit more usage oriented. We would make a trait because we have more than 1  `type` we are working with and they all need to be able to offer the same functionality. 
 
 Maybe we can look at how traits are used in the Rust std? 
+
 ### Numbers should all do number stuff
 
 Lets look at a simple example, numbers. Rust has lots of number `types`, right? `i32`, `u32`, `f32`, and more! And I'm pretty sure I can do a lot of the same stuff with numbers of different types. So lets look at [`i32`](https://doc.rust-lang.org/std/primitive.i32.html#impl-Add-for-i32):
@@ -64,9 +65,9 @@ pub trait Arithmetic<Rhs = Self> {
 }
 ```
 
-Nice and clean! Also, what is `Rhs`? It *looks* like `Rhs` defaults to `Self` which is whichever `type` that is implementing `Add` `trait` from the `std` . So what does it mean? 
+Nice and clean! Also, what is `Rhs`? It *looks* like `Rhs` defaults to `Self` which is whichever `type` that is implementing `Add` `trait` from the `std` . So what does that even mean? 
 
-The clue is how its used as a parameter in the `trait` methods: `...(self, rhs: Rhs)`. So it seems like whichever method we are implementing it will take the `type`'s `self` as the first argument, and then the `Rhs`, which is also an implementation of the same `type` as the second argument? Why? Lets illustrate with `i32` + `i32`, since we know that it implements the `Add` trait:
+The clue is how its used as a parameter in the `trait` methods: `...(self, rhs: Rhs)`. So it seems like whichever method we are implementing, it will take the `type`'s `self` as the first argument, and then the `Rhs`, which is also an implementation of the same `type` as the second argument? Why? Lets illustrate with `i32` + `i32`, since we know that it implements the `Add` trait:
 
 ```rust
 use std::ops::Add;
@@ -83,12 +84,13 @@ fn main() {
 which gives us:
 `4` (surprise!)
 
-Technically `Add` is usually used directly as `num + other_num`, but it can be invoked directly by importing it from the standard library. 
+Technically `Add` is usually used directly as `num + other_num`, but it can be invoked directly by importing it from the standard library.
 
 But looking at how it is used, I think it might be clear what `Rhs` stands for? ~~Really hot syntax~~. Right hand side. thus the `self` parameter would be the left hand side:
-$lhs + rhs = sum$ 
+`lhs + rhs = sum`
 
 So we wind up with a rule that any `type` that implements the `Add` trait can add two values of its own type, unless you explicitly specify another type for `Rhs`. Why does that matter? 
+
 ### I'll tell you why this matters 
 
 Given any `type` implementing the `Add` trait must now have an `add` method that has the same method signature, you can put guard rails on any new `types` you make that you want to be able to add two of that `type`:
@@ -135,10 +137,12 @@ AnotherNumType { value: 4, another_value: 6 }
 ```
 
 This example illustrates a few things:
-1. I managed to trick myself into using a trait. 
-2. `Add` trait can be applied to an arbitrary `type` 
-3. The actual behavior of the `Add` implementation is still up to the developer. 
-Notice I had to implement `Debug`  for the struct, that was just for convenience, to verify the output quickly. 
+
+1. I managed to trick myself into using a trait.
+2. The `Add` trait can be applied to an arbitrary `type`
+3. The actual behavior of the `Add` implementation is still up to the developer.
+
+Notice I had to implement `Debug`  for the struct, that was just for convenience, to verify the output quickly.
 
 What this means downstream from our `trait` implementation for `AnotherNumType` is that the `AnotherNumType` guarantees it implements the `Add` `trait`. Meaning anywhere you write something like this:
 
@@ -151,11 +155,12 @@ where
 }
 ```
 
-You can be sure that you'll be safe to use your `type`, in this case `AnotherNumType`. But Now we have new stuff. what is `T`? 
+You can be sure that you'll be safe to use your `type`, in this case `AnotherNumType`. But Now we have new stuff. what is `T`?
+
 ## Don't make me talk about generics
 
-We are getting into the weeds here, but a generic `type` is basically a type that could be anything. the `T` is idiomatic default letter for a generic `type` that can be associated with a function parameter and/or return `type`. For this example, only the 
-`where T: Add<Output = T>` part is relevant to what we are talking about (thankfully). The `Add` is here it constrains which `types`, from being any possible `type`, to only types that implement the `Add` `trait`! Which means we can be confident that the `some_fn` will work on our `AnotherNumType`! Notice too that to complete the `Add` constraint the `Output` `type` also needs to be defined. In this case it will be the same as the input/parameter type: `T`, which is actually necessary for doing addition. If you try to do:
+We are getting into the weeds here, but a generic `type` is basically a type that could be anything. the `T` is an idiomatic default letter for a generic `type` that can be associated with a function parameter and/or return `type`. For this example, only the 
+`where T: Add<Output = T>` part is relevant to what we are talking about (thankfully). The `Add` is here because it constrains which `types`, from being any possible `type`, to only types that implement the `Add` `trait`! Which means we can be confident that the `some_fn` will work on our `AnotherNumType`! Notice too that to complete the `Add` constraint the `Output` `type` also needs to be defined. In this case it will be the same as the input/parameter type: `T`, which is actually necessary for doing addition. If you try to do:
 
 ```rust
 let num1: i32 = 1;
@@ -176,7 +181,7 @@ error[E0277]: cannot add `i64` to `i32`
 help: the following other types implement trait `Add<Rhs>`
 ```
 
-Which makes sense, given `i32` hasn't implemented `Add<i32>`. Otherwise the `Add` `trait` implementations would get even more complicated and probably produce major problems (what happens if you try to add `i64::MAX` to an `i32`? How should the compiler handle that?).
+Which makes sense, given `i32` hasn't implemented `Add<i64>`. Otherwise the `Add` `trait` implementations would get even more complicated and probably produce major problems (what happens if you try to add `i64::MAX` to an `i32`? How should the compiler handle that?).
 
 ### But what about `Arithmetic`?
 
@@ -190,9 +195,9 @@ impl Add<&str> for String
 
 Oh right. We forgot about [concatenation](https://en.wikipedia.org/wiki/Concatenation)!
 
-I suppose that would count as "adding" two strings together (it also gets used with the `+` operator!). 
+I suppose that would count as "adding" two strings together (it also gets used with the `+` operator!).
 
-Another thing that comes to mind is the `trait` descriptions and then later implementations themselves, which is 1 method for `Add` vs the 4 methods that must be implemented in order to implement the `Arithmetic` trait. 
+Another thing that comes to mind is the `trait` descriptions and then later implementations themselves, which means 1 method for `Add` vs the 4 methods that must be implemented in order to implement the `Arithmetic` trait I suggested.
 
 Looking into this further, I came across the [Interface Segregation Principle (ISP)](https://www.40tude.fr/docs/06_programmation/rust/022_solid/solid_03.html) as well, which makes sense:
 
